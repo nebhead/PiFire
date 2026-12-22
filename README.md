@@ -39,6 +39,7 @@ Just as with the PiSmoker project, I had a few goals in mind.  I also wanted to 
 	* Any number of probe inputs, limited only by the number of devices that the Raspberry Pi can support
 	* Virtual Probes to allow you to do things like averaging probes, finding highest and lowest values of certain probes, etc.
 	* Inkbird iBBQ and Meater/Meater+ Bluetooth probe support added in v1.9.0!
+	* ThermoMaven G1/G2/G4 and P-series WiFi thermometer support (experimental, via the ThermoMaven cloud)
 * Cook Timer - Moved to the Top Bar for Easy Access
 * Notifications (Grill / Food Probes / Timer)
 	* Supports Apprise, IFTTT, Pushover, and Pushbullet Notification Services and now MQTT!
@@ -117,6 +118,7 @@ I've added a discord server [here](https://discord.gg/F9mbCrbrZS) which can be a
 * **4/2025 - Release v1.9.0** - Almost too many new features and bug fixes to include in a short blurb here.  This release brings an overhaul to Manual Mode, moving the manual controls to the control panel with a PWM slider.  Added the ability to override outputs(igniter, auger, fan) on the default dashboard (and on the flex display).  Added new notifications for high and low temperature limits for each probe.  Added Bluetooth probe support for Inkbird iBBQ and some Meater devices.  Added three new PID controllers which further improve performance of the default PID.  New display support for different devices.  Some probe configuration can be done from the settings page and from the Default Dashboard.  Lid/Door Pause button added to Default Dashboard to manually pause the PID.  And much more!
 * **10/2025 - Release v1.10.0** - It only seems appropriate to release the v1.10.0 in October (the 10th month)!  Lot's of behind the scenes improvements to PiFire, improving the installer, updating package versions, improving the web front-end code structure so that it is more modular.  Also more feature improvements including the addition of a new Bluetooth device, WLED integration, etc.  More details in the release notes.
 * 12/2025 - Documentation has moved to [http://docs.pifire.io](http://docs.pifire.io). Many thanks to Discord user @therooster for securing the domain. 
+* **12/2026 - Release v1.11.0** - Adds ThermoMaven WiFi thermometer support, a new mobile API with Android app push notifications, expanded Bluetooth probe support, and DSI display encoder support, along with dashboard, settings, and reliability improvements. See the in-app release notes for details.
 
 ### Credits
 
@@ -157,7 +159,7 @@ This project is licensed under the MIT license.
 ```
 MIT License
 
-Copyright (c) 2020 - 2025 Ben Parmeter and Contributors
+Copyright (c) 2020 - 2026 Ben Parmeter and Contributors
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal

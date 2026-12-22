@@ -1,13 +1,13 @@
-<!-- Post Update Message for v1.10.0 -->
+<!-- Post Update Message for v1.11.0 -->
 <H1>
     <img src="{{ url_for('static', filename='img/launcher-icon-1x.png') }}" width="50" height="50" class="d-inline-block align-top" alt="">
-    PiFire 1.10.10 Release - June 2026
+    PiFire 1.11.0 Release - December 2026
 </H1>
 
 <div class="row justify-content-center">
    <div class="card" style="width:80%">
       <div class="card-body">
-            <br>
+
             <p>
                This release contains bug fixes and feature updates since the previous version. 
             </p> 
@@ -17,73 +17,43 @@
             </p>
             <ul>
                <li>
-                  <b>Documentation:</b> Changed link to the PiFire documentation to <a href="http://docs.pifire.io" target="_blank">docs.pifire.io</a>.  This is now the official documentation site for PiFire and will be updated with the latest information.  Many thanks to Discord user @therooster for acquiring the domain and donating it!
+                  <b>Default Dashboard:</b> Default dashboard now shows dashes on the gauges when stopped to help avoid confusion that any temperatures are being actively displayed when stopped.
                </li>
                <li>
-                  <b>Quality of Life:</b> Added Python Module List to the admin page (Admin > Module List).  This will show you the modules that are installed and their version numbers.  This is useful to debug common package version issues. 
+                  <b>Flex Display Improvements:</b> Updates the Flex display to show dashes on the gauges when stopped.  Hopefully this will help avoid confusion that any temperatures are being actively displayed when stopped.
                </li>
                <li>
-                  <b>Installer Improvements:</b> For fresh installations, Raspberry Pi OS 12 (Bookworm) (32/64-Bit) is recommended.  This is the last stable release of Raspberry Pi OS and is highly recommended for new installations.  If you are running an older version of Raspberry Pi OS, you can still upgrade.  For Bookworm 64-Bit, this new installer will install UV and will log the installation process to a file in your home directory.  Note: If you are using the DSI connected display, you will need to use only 32-Bit Raspberry Pi OS (Bullseye or Bookworm) due to the changes in display drivers in the 64-Bit version. 
+                  <b>ETA Calculation Disable:</b> You can now disable estimated time to target calculations for probes on the dashboard via a new setting in the Global Dashboard Settings.  This is useful for users who do not want ETA calculations to be performed.  
                </li>
                <li>
-                  <b>Logging:</b> Added rotating log files to the PiFire logging system.  This will help keep the log files from growing too large and will allow you to easily view the logs in the log viewer page (Events > Logs).  The log files will be rotated every 1 MB and will keep the last 3 log files.
+                  <b>Settings Page Improvements:</b> Organized into sections that make more sense (Frontend Settings, Operations, Probe Settings). Work Mode Settings is now Controller Settings to better reflect its purpose.
                </li>
                <li>
-                  <b>Safety:</b> Added notification capability to the process monitor, so that it can notify the user if the control script crashes.  Updated the default and basic dashboards to display an error message when a critical error is detected, such as the control process crashing. 
+                  <b>Bleak Based iBBQ and Meater Probes:</b> In an effort to move away from Bluepy libraries which may be unmaintained in the future, I've added alternative probe modules for both the Inkbird IBBQ devices and Meater devices.  These probe modules utilize the Bleak library instead, which should be maintained in the future and doesn't rely on certain OS level hacks (i.e. setcap permissions) to work properly.
                </li>
                <li>
-                  <b>Settings Dashboard Select:</b> Added a screenshot when selecting dashboard.
+                  <b>ThermoMaven WiFi Thermometers:</b> Added cloud-connected support for ThermoMaven G1, G2, G4, and P-series thermometers.
                </li>
                <li>
-                  <b>System Information:</b> Added system information functions to the Grill Platform modules. Overhauled the system information card in the Admin page to display relevant information.
+                  <b>PiFire Android App:</b> Added a v2 mobile API with HTTP and server-sent event support, plus push notifications for the Android app.
                </li>
                <li>
-                  <b>Hold After Start:</b> Added a toggle option (<a href="\settings">Settings > Startup & Shutdown</a>) to always ask what hold temperature to use after startup.  This will only work in the web interface currently.
+                  <b>DSI Display Encoder:</b> Added rotary encoder input support to the DSI touch display.
                </li>
                <li>
-                  <b>iBBQ/xBBQ Support:</b> Added support for the iBBQ and xBBQ Bluetooth thermometers. Changes submitted by Discord user @faz (many thanks!) when they found that the newer firmware for this device (xBBQ) wasn't working properly.  With these changes, both the older version and the newer versions should be supported.
-               </li>
-               <li>
-                  <b>PWM/DC-Fan:</b> Added setting to select a custom duty cycle for the PWM/DC Fan during startup.  
-               </li>
-               <li>
-                  <b>Notifications:</b> Support for WLED notifications via presets.  Use a WLED device to show the current mode or certain notification events. 
-               </li>
-               <li>
-                  <b>Probes:</b> Added support for the 6-probe Inkbird IBT-6XS Bluetooth thermometer.  This is a popular Bluetooth thermometer that is widely available.  Many thanks to Discord user @Don Gray for contributing and testing this device.
+                  <b>iGrill Bluetooth Probes:</b> Added support for iGrill Bluetooth probes using the Bleak-based probe module.
                </li>
                <li>
                   <b>Behind the scenes improvements including:</b>  
                   <ul>
                      <li>
-                        Changed install script to utilize UV for creating a VENV and installing dependencies.  This results in a much faster installation process, quicker upgrades and street cred.  Only applicable to Raspberry Pi OS 12 (Bookworm) 64-Bit and later.
+                        Changed PCB 4.x.x defaults for relay trigger levels (active HIGH by default) to match the v1.x.x relay boards behavior. 
                      </li>
                      <li>
-                        Changed the behavior of the control script so that controller configuration can be modified while in Hold mode.  This allows you to you to manually tune your PID, potentially, while running a test burn.  In the future, this may be extended to allow auto-tuning capabilities.
+                        Extended the shared temperature queue to physical probes and improved probe data handling.
                      </li>
                      <li>
-                        Moved to Flask 3.1.0 which will allow PiFire to take advantage of the new security and performance updates. 
-                     </li>
-                     <li>
-                        Fresh installations will now pin all versions of the python package dependencies to improve reliability and stability. 
-                     </li>
-                     <li>
-                        Updated the board-config utility to gather os information in os_info.json. 
-                     </li>
-                     <li>
-                        Moved all Flask Web UI Routes to the Flask Blueprint system.  This will allow for easier management of the web UI in the future and it considerably cleans up the app.py file. 
-                     </li>
-                     <li>
-                        @weberbox updated the SocketIO code to support the latest version of the Android app.  Moved SocketIO to use Flask-SocketIO Blueprints for better organization.
-                     </li>
-                     <li>
-                        Moved the events.log file back to the /logs folder instead of the /tmp folder.  This is to ensure that the log file is not lost on reboot and can be easily accessed by the user.
-                     </li>
-                     <li>
-                        Added self-signed certificate generation to the installer script.  This will allow for HTTPS support out of the box.  Note that this is a self-signed certificate and will not be trusted by your browser.  You can replace it with a trusted certificate if you wish.
-                     </li>
-                     <li>
-                        Updated the installation script and board-config utility for Raspberry Pi Trixie installation.  Specifically check for OS Version ID and install appropriate packages.  
+                        Improved Redis connection handling and added more logging around Redis connection issues.
                      </li>
                   </ul>
                </li>
@@ -93,67 +63,16 @@
             
             <ul>
                <li>
-                  Fixed bug with fresh installations where Redis python 6.0.0 deprecated charset encoding parameter.  Pinned to Redis Python 5.3.0 for now.
+                  <b>Pellet Manager:</b> Fixed missing pellet manager link in the navigation menu. 
                </li>
                <li>
-                  Development Environment: Unable to complete wizard setup because it falsely detects real hardware. Root Caused to Python Exec when launching wizard.py
+                  <b>Navigation Menu Highlighting:</b> Fixed issue where the navigation menu did not highlight the current page correctly in some cases.
                </li>
                <li>
-                  With Socket IO changes from weberbox, unpack_thumb is broken in cookfile route. Root caused to added ID parameter in the cookfile module. 
+                  <b>ILI9488 Wizard Typo:</b> Fixed Typo in ILI9488 Wizard Manifest Information.
                </li>
                <li>
-                  Global control panel fix in base.html where control was being over written to a boolean. 
-               </li>
-               <li>
-                  Cookfile: Uploading a new image/thumb after previously uploading an image or thumb would cause the page to crash.  
-               </li>
-               <li>
-                  Celsius mode shows negative temperatures when no probe is connected with ADC devices.  Changed to show 0C when no probe is connected or temperature is less than 0C.
-               </li>
-               <li>
-                  Fixed a bug where probe configuration was not being loaded by the Jinja template because it was not looking in the right blueprint path. 
-               </li>
-               <li>
-                  Added rotation to the Raspberry Pi DSI Display, which was previously missing.  This includes translation for the touch interface.  
-               </li>
-               <li>
-                  Fixed a bug where the control script would crash when predicting the ETA for a probe set temperature.  This was due to the Linear Regression model returning an infinite or NaN value. 
-               </li>
-               <li>
-                  Fixed a bug introduced into the Configuration Wizard with PCB / Board selection.  When moving to Flask Blueprints, missed the wizard configuration card location changes.  
-               </li>
-               <li>
-                  Updated board-config utility to use pwm-2chan instead of pwm for dtoverlay settings on the Raspberry Pi.  This is to ensure compatibility with the latest Raspberry Pi OS releases.
-               </li>
-               <li>
-                  Wizard would display probe profiles for devices that don't use a probe profile.  Now it should simply say NA (Not Applicable) for devices that do not use profiles (i.e. non-ADC devices).  
-               </li>
-               <li>
-                  Fixed various bugs/issues when installing on a Raspberry Pi 5.  Note that for DSI display to function correctly, you must use the 32-Bit Lite version of Raspberry Pi OS (Bookworm) due to changes in the 64-Bit display drivers.  Since the 32-Bit version of Raspberry Pi OS has a 64-Bit kernel, you must use the '-venv' option for the installer script.  
-               </li>
-               <li>
-                  <strong>1.10.1 Bug Fix:</strong> Fixed an issue where the SPI device number was not being properly configured for SPI displays.  This caused issues when using SPI device 1 instead of the default SPI device 0. SPI Device needs to be selected in the display configuration during the configuration wizard process.
-               </li>
-               <li>
-                  Upgrader and installer improvements to improve robustness of the installation process.  Various fixes to ensure that the installation process completes successfully on all supported Raspberry Pi OS versions.   
-               </li>
-               <li>
-                  Fixed a bug where control script may crash if the user updates the controller while in Hold mode.  Now the controller configuration can be updated while in Hold mode without crashing the control script.
-               </li>
-               <li>
-                  Fixed a bug with the MAX31865 configuration where the CS/CEx pin options were incorrect.  Now only CE0 and CE1 are available for selection.  
-               </li>
-               <li>
-                  Fixed a bug where fan would stop running regardless of AC or DC mode when PWM Fan control was not enabled.  There is now a setting to enable PID fan control to allow the fan to be controlled by the PID controller.  This may be useful for some types of grills where the fan is used for temperature control. 
-               </li>
-               <li>
-                  Changes to the Bluetooth support in the control script to improve stability and reliability of Bluetooth thermometer scanning.  This includes better error handling and reconnection logic for Bluetooth thermometers.
-               </li>
-               <li>
-                  Fixes to the installation script for Trixie.  Users are now required to enter your sudo password upfront at the beginning of the installation process, and the script will keep the sudo session alive for the duration of the installation.  This should prevent issues with the sudo session expiring mid-installation and improve the overall reliability of the installation process on Raspberry Pi OS Trixie and later.
-               </li>
-               <li>
-                  <strong>1.10.10 Bug Fix:</strong> Fixed a bug where the Pellet Manager page would crash when trying to refresh the hopper level.  This was due to an errant clearing of the control variables in the webapp code.  
+                  <b>DSI Display/Pygame Audio Error:</b> Fixed issue where DSI display and unused Pygame audio caused errors on some systems.
                </li>
             </ul>
        

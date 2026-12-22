@@ -1,10 +1,10 @@
 {
   "metadata" : {
     "versions" : {
-      "server" : "1.10.10",
+      "server" : "1.11.0",
       "cookfile" : "1.5.0",
       "recipe" : "1.0.0",
-      "build" : 70
+      "build" : 20
     },
     "update_notes" : "",
     "update_warnings" : ""
@@ -156,6 +156,23 @@
           "py_dependencies": ["bleak==3.0.1"],
           "apt_dependencies": ["bluetooth", "bluez"],
           "command_list" : [["sudo", "rfkill", "unblock", "bluetooth"]]
+        }
+      }
+    },
+    {
+      "version" : "1.11.0",
+      "build" : 0,
+      "reboot_required" : false,
+      "dependencies" : {
+        "app": {
+          "py_dependencies": [],
+          "apt_dependencies": [],
+          "command_list" : []
+        },
+        "control": {
+          "py_dependencies": [],
+          "apt_dependencies": [],
+          "command_list" : []
         }
       }
     }

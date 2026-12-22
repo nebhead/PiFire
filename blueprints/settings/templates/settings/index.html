@@ -7,6 +7,18 @@
 {% block cssextend %}
 <link rel="stylesheet" href="{{ url_for('static', filename='css/bootstrap-colorpicker.min.css') }}" type="text/css" />
 <link rel="stylesheet" href="{{ url_for('settings_bp.static', filename='settings/css/settings.css') }}" type="text/css" />
+<style>
+    .nav-category-header {
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        margin-top: 1rem;
+        pointer-events: none;
+    }
+    .nav-category-header:first-child {
+        margin-top: 0;
+    }
+</style>
 {% endblock %}
 
 {% block title %}Settings{% endblock %}
@@ -55,21 +67,29 @@
                 </a>
                 <div class="collapse navbar-collapse" id="settingsNav">
                     <div class="nav flex-column nav-pills" id="v-pills-tab" role="tablist" aria-orientation="vertical">
-                        <a class="nav-link active" id="v-pills-probes-tab" data-toggle="pill" href="#v-pills-probes" role="tab" aria-controls="v-pills-probes" aria-selected="true">Probe Settings</a>
-                        <a class="nav-link" id="v-pills-probe-profiles-tab" data-toggle="pill" href="#v-pills-probe-profiles" role="tab" aria-controls="v-pills-probe-profiles" aria-selected="false">Probe Profiles</a>
-                        <a class="nav-link" id="v-pills-units-tab" data-toggle="pill" href="#v-pills-units" role="tab" aria-controls="v-pills-units" aria-selected="false">Units</a>
+                        <!-- Frontend Settings -->
+                        <h6 class="nav-category-header text-muted font-weight-bold mt-2 mb-1 px-3">Frontend Settings</h6>
                         <a class="nav-link" id="v-pills-name-tab" data-toggle="pill" href="#v-pills-name" role="tab" aria-controls="v-pills-name" aria-selected="false">Grill Name</a>
-                        <a class="nav-link" id="v-pills-work-mode-tab" data-toggle="pill" href="#v-pills-work-mode" role="tab" aria-controls="v-pills-work-mode" aria-selected="false">Work Mode</a>
+                        <a class="nav-link" id="v-pills-theme-tab" data-toggle="pill" href="#v-pills-theme" role="tab" aria-controls="v-pills-theme" aria-selected="false">Theme</a>
+                        <a class="nav-link" id="v-pills-dash-tab" data-toggle="pill" href="#v-pills-dash" role="tab" aria-controls="v-pills-dash" aria-selected="false">Dashboard</a>
+                        <a class="nav-link" id="v-pills-history-tab" data-toggle="pill" href="#v-pills-history" role="tab" aria-controls="v-pills-history" aria-selected="false">History</a>
+                        <a class="nav-link" id="v-pills-notifications-tab" data-toggle="pill" href="#v-pills-notifications" role="tab" aria-controls="v-pills-notifications" aria-selected="false">Notifications</a>
+                        
+                        <!-- Operations -->
+                        <h6 class="nav-category-header text-muted font-weight-bold mt-3 mb-1 px-3">Operations</h6>
+                        <a class="nav-link" id="v-pills-safety-tab" data-toggle="pill" href="#v-pills-safety" role="tab" aria-controls="v-pills-safety" aria-selected="false">Safety</a>
+                        <a class="nav-link" id="v-pills-startup-tab" data-toggle="pill" href="#v-pills-startup" role="tab" aria-controls="v-pills-startup" aria-selected="false">Startup & Shutdown</a>
+                        <a class="nav-link" id="v-pills-work-mode-tab" data-toggle="pill" href="#v-pills-work-mode" role="tab" aria-controls="v-pills-work-mode" aria-selected="false">Controller Settings</a>
                         {% if settings['platform']['dc_fan'] %}
                         <a class="nav-link" id="v-pills-pwm-tab" data-toggle="pill" href="#v-pills-pwm" role="tab" aria-controls="v-pills-pwm" aria-selected="false">PWM Settings</a>
                         {% endif %}
-                        <a class="nav-link" id="v-pills-startup-tab" data-toggle="pill" href="#v-pills-startup" role="tab" aria-controls="v-pills-startup" aria-selected="false">Startup & Shutdown</a>
-                        <a class="nav-link" id="v-pills-dash-tab" data-toggle="pill" href="#v-pills-dash" role="tab" aria-controls="v-pills-dash" aria-selected="false">Dashboard</a>
-                        <a class="nav-link" id="v-pills-history-tab" data-toggle="pill" href="#v-pills-history" role="tab" aria-controls="v-pills-history" aria-selected="false">History</a>
-                        <a class="nav-link" id="v-pills-safety-tab" data-toggle="pill" href="#v-pills-safety" role="tab" aria-controls="v-pills-safety" aria-selected="false">Safety</a>
                         <a class="nav-link" id="v-pills-pellets-tab" data-toggle="pill" href="#v-pills-pellets" role="tab" aria-controls="v-pills-pellets" aria-selected="false">Pellets</a>
-                        <a class="nav-link" id="v-pills-theme-tab" data-toggle="pill" href="#v-pills-theme" role="tab" aria-controls="v-pills-theme" aria-selected="false">Theme</a>
-                        <a class="nav-link" id="v-pills-notifications-tab" data-toggle="pill" href="#v-pills-notifications" role="tab" aria-controls="v-pills-notifications" aria-selected="false">Notifications</a>
+                        
+                        <!-- Probe Settings -->
+                        <h6 class="nav-category-header text-muted font-weight-bold mt-3 mb-1 px-3">Probe Settings</h6>
+                        <a class="nav-link" id="v-pills-units-tab" data-toggle="pill" href="#v-pills-units" role="tab" aria-controls="v-pills-units" aria-selected="false">Units</a>
+                        <a class="nav-link active" id="v-pills-probes-tab" data-toggle="pill" href="#v-pills-probes" role="tab" aria-controls="v-pills-probes" aria-selected="true">Probe Configuration</a>
+                        <a class="nav-link" id="v-pills-probe-profiles-tab" data-toggle="pill" href="#v-pills-probe-profiles" role="tab" aria-controls="v-pills-probe-profiles" aria-selected="false">Probe Profiles</a>
                     </div>
                 </div>
             </nav>
@@ -293,13 +313,13 @@
                     </div><!-- End of Card -->
                     <br><br><br>
                 </div><!-- End of Tab -->
-                <!-- ============================ Work Mode Settings ========================== -->
+                <!-- ============================ Controller Settings ========================== -->
                 <div class="tab-pane fade" id="v-pills-work-mode" role="tabpanel" aria-labelledby="v-pills-work-mode-tab">
                     <div class="card shadow">
                         <form name="cycle_settings" action="/settings/cycle" method="POST">
                             <div class="card-header bg-primary text-white">
                                 <h5>
-                                    <i class="fas fa-tools"></i>&nbsp; Work Mode Settings
+                                    <i class="fas fa-tools"></i>&nbsp; Controller Settings
                                 </h5>
                             </div>
                         <div class="card-body">
@@ -1059,7 +1079,7 @@
                     <div class="card shadow">
                         <div class="card-header bg-primary text-white">
                                 <h5>
-                                    <i class="fas fa-tools"></i>&nbsp; Dashboard Settings
+                                    <i class="fa-solid fa-gauge"></i>&nbsp; Dashboard Selection
                                 </h5>
                         </div>
                         <div class="card-body" id="dashboardSelectionCard">
@@ -1069,6 +1089,25 @@
                             <button type="button" class="btn btn-outline-danger" onclick="selectDashboard(document.getElementById('dashboardSelect').value);">Save</button>
                         </div>
                     </div><!-- End of Card -->
+                    <br><br>
+                    <div class="card shadow">
+                        <div class="card-header bg-primary text-white">
+                                <h5>
+                                    <i class="fas fa-tools"></i>&nbsp; Global Dashboard Settings
+                                </h5>
+                        </div>
+                        <div class="card-body" id="GlobalDashSettingsCard">
+                            <div class="custom-control custom-switch">
+                                <input type="checkbox" class="custom-control-input" id="dash_eta_calculation" name="dash_eta_calculation" {% if settings['globals']['eta_calculation'] %}checked{% endif %}>
+                                <label class="custom-control-label" for="dash_eta_calculation">
+                                    Enable ETA Calculations<br>
+                                    <span class="badge badge-info">INFO</span> 
+                                    <i>Enables estimated time to target calculations for probes on the dashboard, if supported by the selected dashboard.</i>
+                                </label>
+                            </div>
+                        </div>
+
+                    </div>
                     <br><br><br>
                 </div><!-- End of Tab -->
                 <!-- ============================ History Settings ========================== -->
@@ -1568,10 +1607,79 @@
                                 </div><!-- End of card body -->
                             </div><!-- End of Card -->
                             <br>
+                            <!-- PiFire App Push (mobile API v2) -->
+                            <div class="card shadow-sm">
+                                <div class="card-header">
+                                    <h5>PiFire App Push</h5>
+                                </div>
+                                <div class="card-body">
+                                    <div class="custom-control custom-switch">
+                                        <input type="checkbox" class="custom-control-input"
+                                               id="mobile_push_enabled"
+                                               name="mobile_push_enabled" {% if settings['notify_services']['mobile_push']['enabled'] %}checked{% endif %}>
+                                        <label class="custom-control-label" for="mobile_push_enabled">App Push Enabled</label>
+                                    </div>
+                                    <br>
+                                    {% for device in mobile_devices %}
+                                    <div class="card shadow">
+                                        <div class="card-header bg-light text-white">
+                                            <h5>
+                                                <a href="#mobile_device{{ device['id'] }}" data-toggle="collapse">
+                                                    <i class="far fa-caret-square-down"></i>&nbsp; {{ device['device_name'] or 'Unnamed device' }}
+                                                </a>
+                                            </h5>
+                                        </div>
+                                        <div id="mobile_device{{ device['id'] }}" class="collapse">
+                                            <div class="card-body">
+                                                <div class="input-group mb-3">
+                                                    <div class="input-group-prepend">
+                                                        <span class="input-group-text"><i class="fas fa-info-circle"></i>&nbsp; App Version</span>
+                                                    </div>
+                                                    <input type="text" class="form-control" value="{{ device['app_version'] }}" readonly style="min-width: 11ch;">
+                                                </div>
+                                                <div class="input-group mb-3">
+                                                    <div class="input-group-prepend">
+                                                        <span class="input-group-text"><i class="far fa-calendar-alt"></i>&nbsp; Registered</span>
+                                                    </div>
+                                                    <input type="text" class="form-control" value="{{ device['registered_text'] }}" readonly style="min-width: 11ch;">
+                                                </div>
+                                            </div>
+                                            <div class="card-footer bg-light">
+                                                <button type="button" class="btn btn-warning" data-toggle="modal" data-target="#DeleteMobileDeviceModal{{ device['id'] }}">Delete</button>
+                                                <div class="modal" id="DeleteMobileDeviceModal{{ device['id'] }}">
+                                                    <div class="modal-dialog">
+                                                        <div class="modal-content">
+                                                            <div class="modal-header">
+                                                                <h4 class="modal-title">Delete Device {{ device['device_name'] or 'Unnamed device' }}</h4>
+                                                                <button type="button" class="close" data-dismiss="modal">&times;</button>
+                                                            </div>
+                                                            <div class="modal-body"> This phone stops getting push notifications from this grill until the app registers it again.</div>
+                                                            <div class="modal-footer">
+                                                                <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+                                                                <button type="submit" class="btn btn-danger" name="delete_mobile_device" value="{{ device['id'] }}">Delete</button>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <br>
+                                    {% else %}
+                                    <i class="small">No phones registered yet. Open the PiFire app on your phone and connect to this grill to register it.</i>
+                                    <br><br>
+                                    {% endfor %}
+                                    <span class="badge badge-warning">NOTE:</span>
+                                    <i class="small"> You can download the Android application from <a href="https://github.com/weberbox/PiFire-Android" target="blank">Github</a> </i>
+                                    <br>
+                                </div><!-- End of card body -->
+                            </div><!-- End of Card -->
+                            <br>
+                            {% if settings['notify_services']['onesignal']['devices'] %}
                             <!-- Android Push Notifications -->
                             <div class="card shadow-sm">
                                 <div class="card-header">
-                                    <h5>Push Notifications</h5>
+                                    <h5>OneSignal Push (Older App Versions)</h5>
                                 </div>
                                 <div class="card-body">
                                     <div class="custom-control custom-switch">
@@ -1663,11 +1771,15 @@
                                     <br>
                                     {% endfor %}
                                     <span class="badge badge-warning">NOTE:</span>
-                                    <i class="small"> You can download the Android application from <a href="https://github.com/weberbox/PiFire-Android" target="blank">Github</a> </i>
+                                    <i class="small"> These phones run an older version of the PiFire app. Updating the app moves them to PiFire App Push above.</i>
                                     <br>
                                 </div><!-- End of card body -->
                             </div><!-- End of Card -->
                             <br>
+                            {% elif settings['notify_services']['onesignal']['enabled'] %}
+                            <!-- Section hidden while no phone uses OneSignal: keep its switch as it is on save. -->
+                            <input type="hidden" name="onesignal_enabled" value="on">
+                            {% endif %}
                             <!-- InfluxDB Notifications -->
                             <div class="card shadow-sm">
                                 <div class="card-header">

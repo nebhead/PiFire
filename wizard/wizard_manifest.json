@@ -731,14 +731,14 @@
 					},
 					"triggerlevel" : {
 						"friendly_name" : "Relay Type",
-						"description" : "Select the trigger level for the relays attached to the platform.",
-						"options" : { "LOW" : "Active Low", "HIGH" : "Active High" },
+						"description" : "Select the trigger level for the relays attached to the platform. (Default is Active High)",
+						"options" : { "HIGH" : "Active High", "LOW" : "Active Low" },
 						"settings" : ["platform", "triggerlevel"]
 					},
 					"dc_fan" : {
 						"friendly_name" : "Fan Type",
 						"description" : "Select if your platform supports a DC(PWM) fan or uses a regular AC Fan.",
-						"options" : { "True" : "DC Fan (PWM)", "False" : "AC Fan" },
+						"options" : { "False" : "AC Fan", "True" : "DC Fan (PWM)" },
 						"settings" : ["platform", "dc_fan"]
 					},
 					"output_auger" : {
@@ -1337,6 +1337,60 @@
 					]
 				}			
 			},
+			"bt_ibbq_alt" : {
+				"friendly_name" : "Bluetooth - iBBQ / Inkbird BT (Bleak Alt)",
+				"filename" : "bt_ibbq_alt",
+				"description" : "This device module supports Bluetooth LE iBBQ/xBBQ devices using the Bleak library. It is intended as an alternative to the legacy bluepy implementation while preserving similar behavior.",
+				"default" : false,
+				"image" : "bt_ibbq.png",
+				"reboot_required" : false,
+				"py_dependencies" : ["bleak==3.0.1"],
+				"apt_dependencies" : [],
+				"command_list" : [],
+				"settings_dependencies" : {
+					"units" : {
+						"friendly_name" : "Temp Units",
+						"description" : "Select the temperature units to use for PiFire globally.  (This can be modified in settings later)",
+						"options" : {"F" : "Fahrenheit", "C": "Celsius"},
+						"settings" : ["globals", "units"]
+					}
+				},
+				"device_specific" : {
+					"ports" : ["BT0", "BT1", "BT2", "BT3"],
+					"type" : "bluetooth",
+					"config" : [
+						{
+							"label" : "hardware_id",
+							"friendly_name" : "Hardware ID",
+							"description" : "This is the unique Hardware ID or Address of the peripheral (format: xx:xx:xx:xx:xx:xx).  This should be discovered during scanning.",
+							"type" : "bt_address",
+							"default" : "",
+							"hidden" : false
+						},
+						{
+							"label" : "transient",
+							"friendly_name" : "Transient",
+							"description" : "Select whether this device is fixed/always attached (default) or if it is transient/sometimes detached.",
+							"type" : "list",
+							"list_values" : ["True", "False"],
+							"list_labels" : ["Transient (sometimes detached)", "Fixed (always attached)"],
+							"default" : "True",
+							"hidden" : true
+						},
+						{
+							"label" : "num_probes",
+							"friendly_name" : "Number of Probes",
+							"description" : "Select the number of probes for this device.",
+							"type" : "int",
+							"min" : 2,
+							"max" : 4,
+							"step" : 1,
+							"default" : 4,
+							"hidden" : true
+						}
+					]
+				}
+			},
 			"bt_ibt6xs" : {
 				"friendly_name" : "Bluetooth - iBBQ / Inkbird BT (6 Probes)",
 				"filename" : "bt_ibbq",
@@ -1434,6 +1488,113 @@
 					]
 				}			
 			},
+			"bt_meater_alt" : {
+				"friendly_name" : "Bluetooth - Meater (Bleak Alt)",
+				"filename" : "bt_meater_alt",
+				"description" : "This device module supports Bluetooth LE Meater probe thermometer devices (Original Meater and Meater Pro) using the Bleak library. This is an alternative to the legacy bluepy implementation.",
+				"default" : false,
+				"image" : "bt_meater.png",
+				"reboot_required" : false,
+				"py_dependencies" : ["bleak==3.0.1"],
+				"apt_dependencies" : [],
+				"command_list" : [],
+				"settings_dependencies" : {
+					"units" : {
+						"friendly_name" : "Temp Units",
+						"description" : "Select the temperature units to use for PiFire globally.  (This can be modified in settings later)",
+						"options" : {"F" : "Fahrenheit", "C": "Celsius"},
+						"settings" : ["globals", "units"]
+					}
+				},
+				"device_specific" : {
+					"ports" : ["BT_Tip", "BT_Ambient"],
+					"type" : "bluetooth",
+					"config" : [
+						{
+							"label" : "hardware_id",
+							"friendly_name" : "Hardware ID",
+							"description" : "This is the unique Hardware ID or Address of the peripheral (format: xx:xx:xx:xx:xx:xx).  This should be discovered during scanning.",
+							"type" : "bt_address",
+							"default" : "",
+							"hidden" : false
+						},
+						{
+							"label" : "transient",
+							"friendly_name" : "Transient",
+							"description" : "Select whether this device is fixed/always attached (default) or if it is transient/sometimes detached.",
+							"type" : "list",
+							"list_values" : ["True", "False"],
+							"list_labels" : ["Transient (sometimes detached)", "Fixed (always attached)"],
+							"default" : "True",
+							"hidden" : true
+						}
+					]
+				}
+			},
+			"bt_igrill_alt" : {
+				"friendly_name" : "Bluetooth - Weber iGrill (Bleak Alt)",
+				"filename" : "bt_igrill_alt",
+				"description" : "This device module supports Bluetooth LE Weber iGrill devices (mini, mini v2, v2, v202, and v3) using the Bleak library. This module currently supports authentication, probe temperatures, and battery level. WARNING: On most Raspberry Pi models, 2.4GHz WiFi and Bluetooth share the same antenna, which may cause signal interference. If you experience unreliable iGrill connections, consider disabling WiFi or moving away from other 2.4GHz wireless devices.",
+				"default" : false,
+				"image" : "bt_ibbq.png",
+				"reboot_required" : false,
+				"py_dependencies" : ["bleak==3.0.1"],
+				"apt_dependencies" : [],
+				"command_list" : [],
+				"settings_dependencies" : {
+					"units" : {
+						"friendly_name" : "Temp Units",
+						"description" : "Select the temperature units to use for PiFire globally.  (This can be modified in settings later)",
+						"options" : {"F" : "Fahrenheit", "C": "Celsius"},
+						"settings" : ["globals", "units"]
+					}
+				},
+				"device_specific" : {
+					"ports" : ["BT0", "BT1", "BT2", "BT3"],
+					"type" : "bluetooth",
+					"config" : [
+						{
+							"label" : "hardware_id",
+							"friendly_name" : "Hardware ID",
+							"description" : "This is the unique Hardware ID or Address of the peripheral (format: xx:xx:xx:xx:xx:xx).  This should be discovered during scanning.",
+							"type" : "bt_address",
+							"default" : "",
+							"hidden" : false
+						},
+						{
+							"label" : "transient",
+							"friendly_name" : "Transient",
+							"description" : "Select whether this device is fixed/always attached (default) or if it is transient/sometimes detached.",
+							"type" : "list",
+							"list_values" : ["True", "False"],
+							"list_labels" : ["Transient (sometimes detached)", "Fixed (always attached)"],
+							"default" : "True",
+							"hidden" : true
+						},
+						{
+							"label" : "num_probes",
+							"friendly_name" : "Number of Probes",
+							"description" : "Select the number of probes for this device.",
+							"type" : "int",
+							"min" : 2,
+							"max" : 4,
+							"step" : 1,
+							"default" : 4,
+							"hidden" : true
+						},
+						{
+							"label" : "debug",
+							"friendly_name" : "Debug Logging",
+							"description" : "Enable verbose debug logging for iGrill connection, authentication, notifications, and probe value mapping. Disable when not troubleshooting.",
+							"type" : "list",
+							"list_values" : ["True", "False"],
+							"list_labels" : ["Enabled", "Disabled"],
+							"default" : "False",
+							"hidden" : false
+						}
+					]
+				}
+			},
 			"bt_meater_exp" : {
 				"friendly_name" : "BT - Meater Experimental",
 				"filename" : "bt_meater_exp",
@@ -1476,6 +1637,84 @@
 						}
 					]
 				}			
+			},
+			"cloud_thermomaven" : {
+				"friendly_name" : "Cloud - ThermoMaven (G1 / G2 / G4 / P-Series)",
+				"filename" : "cloud_thermomaven",
+				"description" : "This device module supports ThermoMaven WiFi thermometers (G1, G2, G4, P1, P2, P4) through the ThermoMaven cloud, the same way the official app does.  The base station must be on WiFi and paired to your ThermoMaven account, and PiFire needs internet access; readings are reported as unavailable while offline.  Each probe exposes a MEAT (tip) port and an AMBIENT port, plus five AREA zone ports (tip to handle).  The AMBIENT port can be used as the Primary (grill) probe.  This module is experimental: it uses the unofficial API of the ThermoMaven app (protocol from github.com/djiesr/thermomaven-ha), so if ThermoMaven changes their service this device will show as disconnected.  Warning: cryptography==50.0.1 has no ARMv6 wheel, so installation may fail on ARMv6 platforms such as the original Raspberry Pi Zero/Zero W; ARMv7 or 64-bit systems are recommended.  Feedback is welcome.",
+				"default" : false,
+				"image" : "cloud_thermomaven.png",
+				"reboot_required" : false,
+				"py_dependencies" : ["paho-mqtt==2.1.0", "cryptography==50.0.1"], 
+				"apt_dependencies" : [],
+				"command_list" : [],
+				"settings_dependencies" : {
+					"units" : {
+						"friendly_name" : "Temp Units",
+						"description" : "Select the temperature units to use for PiFire globally.  (This can be modified in settings later)",
+						"options" : {"F" : "Fahrenheit", "C": "Celsius"},
+						"settings" : ["globals", "units"]
+					}
+				},
+				"device_specific" : {
+					"ports" : ["P1_MEAT", "P1_AMBIENT", "P1_AREA1", "P1_AREA2", "P1_AREA3", "P1_AREA4", "P1_AREA5"],
+					"type" : "cloud",
+					"config" : [
+						{
+							"label" : "email", 
+							"friendly_name" : "ThermoMaven Account Email",
+							"description" : "The email address used to sign in to the ThermoMaven app.",
+							"type" : "string", 
+							"default" : "",
+							"hidden" : false
+						},
+						{
+							"label" : "password", 
+							"friendly_name" : "ThermoMaven Account Password",
+							"description" : "The password for the ThermoMaven app account.  It is stored in settings.json on this device only.",
+							"type" : "password", 
+							"default" : "",
+							"hidden" : false
+						},
+						{
+							"label" : "region", 
+							"friendly_name" : "Region / Country Code",
+							"description" : "Two-letter country code selected in the ThermoMaven app (e.g. US, CA, UK, DE).  European codes use the EU servers.",
+							"type" : "string", 
+							"default" : "US",
+							"hidden" : false
+						},
+						{
+							"label" : "device_id", 
+							"friendly_name" : "Device ID (optional)",
+							"description" : "Leave empty to use the first thermometer on the account.  Set to a specific device ID when the account has more than one thermometer.",
+							"type" : "string", 
+							"default" : "",
+							"hidden" : false
+						},
+						{
+							"label" : "num_probes", 
+							"friendly_name" : "Number of Probes",
+							"description" : "1 for G1/P1, 2 for G2/P2, 4 for G4/P4.  Ports are named P1_ to P4_.",
+							"type" : "int", 
+							"min" : 1,
+							"max" : 4,
+							"step" : 1,
+							"default" : 1,
+							"hidden" : false
+						},
+						{
+							"label" : "transient", 
+							"friendly_name" : "Transient",
+							"description" : "Select whether this device is fixed/always attached (default) or if it is transient/sometimes detached.",
+							"type" : "list", 
+							"list_values" : ["True", "False"],
+							"list_labels" : ["Transient (sometimes detached)", "Fixed (always attached)"],
+							"default" : "True",
+							"hidden" : true
+						}
+					]
+				}
 			},
 			"prototype" : {
 				"friendly_name" : "Prototype",
@@ -2212,7 +2451,7 @@
 				]
 			},
 			"ili9488b" : {
-				"friendly_name" : "ILI988 TFT with 3-Button Input",
+				"friendly_name" : "ILI9488 TFT with 3-Button Input",
 				"filename" : "ili9488b",
 				"description" : "The ILI9488 TFT Display Module LCD Screen is an affordable, popular display with a 480x320 resolution and color.  It comes in 2 different physical sizes, 3.5\" and 4.0\" with and without touch. This version of the module supports a three button input.",
 				"notes" : "Pinout:  Display - MISO = MISO(Pin 21), LED = GPIO05, SCK = SCLK(Pin 23), MOSI = MOSI(Pin 19), DC = GPIO24, RST = GPIO25, CS = CE0(Pin 24). Buttons - UP = GPIO16, DOWN = GPIO20, ENTER = GPIO21, GND = GND, VCC = 3.3V",
@@ -2642,7 +2881,7 @@
 				"default" : false,
 				"image" : "dsi_touch.png",
 				"reboot_required" : true,
-				"py_dependencies" : ["rpi-backlight==2.6.0", "pillow==11.1.0", "pygame==2.6.1"], 
+				"py_dependencies" : ["rpi-backlight==2.6.0", "pillow==11.1.0", "pygame==2.6.1", "pyky040==0.1.4"], 
 				"apt_dependencies" : ["lightdm", "libsdl2-2.0-0", "python3-pygame"],
 				"command_list" : [["sudo", "python", "board-config.py", "-bl"]],
 				"settings_dependencies" : {
