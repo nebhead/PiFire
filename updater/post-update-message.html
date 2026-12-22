@@ -1,18 +1,13 @@
 <!-- Post Update Message for v1.11.0 -->
 <H1>
     <img src="{{ url_for('static', filename='img/launcher-icon-1x.png') }}" width="50" height="50" class="d-inline-block align-top" alt="">
-    PiFire 1.11.0 Release - TBD 2026
+    PiFire 1.11.0 Release - December 2026
 </H1>
 
 <div class="row justify-content-center">
    <div class="card" style="width:80%">
       <div class="card-body">
 
-            <div class="alert alert-danger" role="alert">
-               <i class="fa-solid fa-triangle-exclamation"></i>&nbsp; <b>WARNING:</b>
-               This is a development release.  Use this at your own risk.  There are known issues with this release. 
-            </div>
-            <br>
             <p>
                This release contains bug fixes and feature updates since the previous version. 
             </p> 
@@ -37,10 +32,25 @@
                   <b>Bleak Based iBBQ and Meater Probes:</b> In an effort to move away from Bluepy libraries which may be unmaintained in the future, I've added alternative probe modules for both the Inkbird IBBQ devices and Meater devices.  These probe modules utilize the Bleak library instead, which should be maintained in the future and doesn't rely on certain OS level hacks (i.e. setcap permissions) to work properly.
                </li>
                <li>
+                  <b>ThermoMaven WiFi Thermometers:</b> Added cloud-connected support for ThermoMaven G1, G2, G4, and P-series thermometers.
+               </li>
+               <li>
+                  <b>PiFire Android App:</b> Added a v2 mobile API with HTTP and server-sent event support, plus push notifications for the Android app.
+               </li>
+               <li>
+                  <b>DSI Display Encoder:</b> Added rotary encoder input support to the DSI touch display.
+               </li>
+               <li>
+                  <b>iGrill Bluetooth Probes:</b> Added support for iGrill Bluetooth probes using the Bleak-based probe module.
+               </li>
+               <li>
                   <b>Behind the scenes improvements including:</b>  
                   <ul>
                      <li>
                         Changed PCB 4.x.x defaults for relay trigger levels (active HIGH by default) to match the v1.x.x relay boards behavior. 
+                     </li>
+                     <li>
+                        Extended the shared temperature queue to physical probes and improved probe data handling.
                      </li>
                      <li>
                         Improved Redis connection handling and added more logging around Redis connection issues.
