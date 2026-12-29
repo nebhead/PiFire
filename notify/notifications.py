@@ -83,13 +83,18 @@ def check_notify(settings, control, in_data=None, pelletdb=None, grill_platform=
 							temperatures.append(datapoint['F'][item['label']])
 						elif item['label'] in datapoint['P']:
 							temperatures.append(datapoint['P'][item['label']])
+					# Leave out the readings from while the probe was disconnected
+					temperatures = [temp for temp in temperatures if temp is not None]
 					# Call extrapolate ETA
 					#print(f'DEBUG: ETA: Interpolating {item["name"]}')
 					eta_seconds = _estimate_eta(temperatures, item['target'], interval_seconds=time_interval, max_history_minutes=num_minutes)
 					# Write to control
 					control['notify_data'][index]['eta'] = eta_seconds
+				# A wireless probe that is disconnected reads None: wait until it is back
+				if probe_temp_list[item['label']] is None:
+					pass
 				# If target temperature meets the condition, send notification and clear request/data
-				if _check_condition(item['condition'], probe_temp_list[item['label']], item['target']):
+				elif _check_condition(item['condition'], probe_temp_list[item['label']], item['target']):
 					if item['type'] == 'probe':
 						send_notifications("Probe_Temp_Achieved", label=item['label'], target=in_data['notify_targets'][item['label']])
 						if control['mode'] == 'Recipe':
@@ -540,11 +545,6 @@ def _estimate_eta(temperatures, target_temperature, interval_seconds=3, max_hist
 	"""
 	eventLogger = create_logger('events', filename='./logs/events.log')
 
-	# Ensure target temperature is not already reached
-	if target_temperature <= max(temperatures):
-		eventLogger.debug(f'ETA: Target temperature already achieved.')
-		return None
-
 	# Ensure that interval is between 1 and 60 seconds 
 	if interval_seconds > 60 or interval_seconds < 1:
 		eventLogger.debug(f'ETA: History data interval not between 1 and 60 seconds.')
@@ -557,6 +557,11 @@ def _estimate_eta(temperatures, target_temperature, interval_seconds=3, max_hist
 	# Check if enough data points provided
 	if len(temperatures) < min_data_points:
 		eventLogger.debug(f'ETA: Not enough history data to make estimate.')
+		return None
+
+	# Ensure target temperature is not already reached
+	if target_temperature <= max(temperatures):
+		eventLogger.debug(f'ETA: Target temperature already achieved.')
 		return None
 
 	# Truncate data to fit within limits
